@@ -1,87 +1,152 @@
 <!DOCTYPE html>
 <html>
 <head>
-<title>For You</title>
+<title>A Question For You 💙</title>
 
 <style>
+
 body{
 font-family: Arial;
 text-align:center;
-background-color:#ffe6f0;
-margin-top:100px;
+background: linear-gradient(135deg,#ffdde1,#ee9ca7);
+height:100vh;
+overflow:hidden;
+}
+
+h1{
+margin-top:120px;
 }
 
 button{
 padding:12px 25px;
 font-size:18px;
 margin:10px;
-cursor:pointer;
-border-radius:8px;
 border:none;
+border-radius:10px;
+cursor:pointer;
 }
 
 #yes{
-background-color:#4CAF50;
+background:#4CAF50;
 color:white;
 }
 
 #no{
-background-color:#ff4d4d;
+background:#ff4d4d;
 color:white;
+position:absolute;
 }
 
 #message{
 display:none;
-font-size:20px;
-margin-top:30px;
+max-width:700px;
+margin:auto;
+font-size:18px;
+line-height:1.6;
+background:white;
+padding:30px;
+border-radius:15px;
+margin-top:40px;
 }
-</style>
 
+.heart{
+position:absolute;
+color:red;
+font-size:20px;
+animation:float 6s linear infinite;
+}
+
+@keyframes float{
+0%{transform:translateY(100vh);}
+100%{transform:translateY(-10vh);}
+}
+
+</style>
 </head>
 
 <body>
 
-<h2>Do you love Sandani? 😁</h2>
+<h1>Do you love Sandani? 😁</h1>
 
 <button id="yes" onclick="showMessage()">YES</button>
-<button id="no" onclick="errorMessage()">NO</button>
-
-<p id="error"></p>
+<button id="no" onmouseover="moveButton()">NO</button>
 
 <div id="message">
 <h3>💌 A Message For You</h3>
 
-<p>
-Hey you 😊 <br><br>
-
-I just wanted to remind you how amazing you are.
-You are stronger than you think, braver than you feel,
-and more capable than you realize.<br><br>
-
-No matter what happens, remember that you can achieve
-every dream you have. The day you feel truly happy
-and proud of yourself is getting closer.<br><br>
-
-Even if things feel difficult sometimes, don't be sad.
-Smile more. Believe in yourself more.<br><br>
-
-One day you will see that your dreams are now real life.<br><br>
-
-Someone believes in you and will always be cheering for you. 💙
-</p>
+<p id="text"></p>
 
 </div>
 
 <script>
 
-function showMessage(){
-document.getElementById("message").style.display="block";
-document.getElementById("error").innerHTML="";
+function moveButton(){
+let x=Math.random()*window.innerWidth-100;
+let y=Math.random()*window.innerHeight-100;
+
+let btn=document.getElementById("no");
+btn.style.left=x+"px";
+btn.style.top=y+"px";
 }
 
-function errorMessage(){
-document.getElementById("error").innerHTML="⚠️ Error: You must press YES 😄";
+function showMessage(){
+
+document.getElementById("message").style.display="block";
+
+let message=`Hey you 😊
+
+I just wanted to remind you how amazing you are.
+You are more beautiful than you realize and stronger than you think.
+
+Sometimes life may feel difficult, but always remember that you have the strength to overcome anything.
+
+You can achieve every dream you are working for.
+
+The day you feel truly proud, peaceful, and happy with everything you have achieved is getting closer.
+
+Don’t be sad. Smile more.
+
+One day you will look around and realize that your dreams are now your real life.
+
+You deserve happiness, success, and every good thing in the world.
+
+And always remember…
+someone believes in you and will always be cheering for you. 💙`;
+
+typeWriter(message);
 }
+
+let i=0;
+
+function typeWriter(text){
+
+if(i<text.length){
+document.getElementById("text").innerHTML+=text.charAt(i);
+i++;
+setTimeout(()=>typeWriter(text),40);
+}
+
+}
+
+function createHeart(){
+
+let heart=document.createElement("div");
+heart.className="heart";
+heart.innerHTML="💖";
+
+heart.style.left=Math.random()*100+"vw";
+
+heart.style.fontSize=(Math.random()*20+10)+"px";
+
+document.body.appendChild(heart);
+
+setTimeout(()=>{
+heart.remove();
+},6000);
+
+}
+
+setInterval(createHeart,500);
 
 </script>
 
