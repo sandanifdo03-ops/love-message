@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>For You</title>
+
+<style>
+body{
+font-family: Arial;
+text-align:center;
+background-color:#ffe6f0;
+margin-top:100px;
+}
+
+button{
+padding:12px 25px;
+font-size:18px;
+margin:10px;
+cursor:pointer;
+border-radius:8px;
+border:none;
+}
+
+#yes{
+background-color:#4CAF50;
+color:white;
+}
+
+#no{
+background-color:#ff4d4d;
+color:white;
+}
+
+#message{
+display:none;
+font-size:20px;
+margin-top:30px;
+}
+</style>
+
+</head>
+
+<body>
+
+<h2>Do you love Sandani? 😁</h2>
+
+<button id="yes" onclick="showMessage()">YES</button>
+<button id="no" onclick="errorMessage()">NO</button>
+
+<p id="error"></p>
+
+<div id="message">
+<h3>💌 A Message For You</h3>
+
+<p>
+Hey you 😊 <br><br>
+
+I just wanted to remind you how amazing you are.
+You are stronger than you think, braver than you feel,
+and more capable than you realize.<br><br>
+
+No matter what happens, remember that you can achieve
+every dream you have. The day you feel truly happy
+and proud of yourself is getting closer.<br><br>
+
+Even if things feel difficult sometimes, don't be sad.
+Smile more. Believe in yourself more.<br><br>
+
+One day you will see that your dreams are now real life.<br><br>
+
+Someone believes in you and will always be cheering for you. 💙
+</p>
+
+</div>
+
+<script>
+
+function showMessage(){
+document.getElementById("message").style.display="block";
+document.getElementById("error").innerHTML="";
+}
+
+function errorMessage(){
+document.getElementById("error").innerHTML="⚠️ Error: You must press YES 😄";
+}
+
+</script>
+
+</body>
+</html>
